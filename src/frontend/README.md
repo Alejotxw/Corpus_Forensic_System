@@ -1,16 +1,41 @@
-# React + Vite
+# Forensia — Cuaderno digital forense
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sistema web interactivo para documentar el análisis forense de IA generativa local (Ollama y LM Studio). Incluye todas las vistas del flujo completo (Inicio, Iniciar sesión, Crear cuenta, Panel de laboratorio, Casos, Nuevo caso, Matriz de artefactos, Escenarios S1–S5, Cadena de custodia, Verificador de integridad SHA-256, Metodología y Reportes exportables en CSV y PDF).
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20 o superior
+- `npm` o `pnpm`
 
-## React Compiler
+## Cómo ejecutarlo en tu equipo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Descomprime el proyecto descargado y abre una terminal en la carpeta raíz.
+2. Instala las dependencias:
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+(O con pnpm: `pnpm install`)
+
+3. Inicia el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+4. Abre la URL local que muestre Vite en la terminal (por ejemplo `http://localhost:8443`).
+
+## Compilar para producción
+
+```bash
+npm run build
+npm run preview
+```
+
+## Notas de funcionamiento
+
+- Todos los cambios (nuevos casos, ediciones en cadena de custodia, eventos de línea de tiempo, verificación de metodología y registro de cuentas) se guardan automáticamente en `localStorage` del navegador.
+- Puedes restablecer los datos iniciales en cualquier momento haciendo clic en el botón **Datos de ejemplo** en la barra superior.
+- El **Verificador de integridad** permite probar archivos de ejemplo o calcular el hash **SHA-256 real** de cualquier archivo local directamente en el navegador mediante Web Crypto API sin subir archivos a ningún servidor.
+- En **Reportes** puedes descargar la matriz del caso en **CSV** o generar el documento **PDF** mediante impresión.
